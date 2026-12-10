@@ -1,0 +1,43 @@
+// Spring Boot-приложение лаборатории. Отдельная сборка со своим Gradle wrapper:
+// Dockerfile копирует эту папку целиком и собирает её внутри образа.
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.1.1'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'lab'
+version = '0.1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    // KUBE-06: работа с PostgreSQL. Включается, только если задан spring.datasource.url (DbConfig).
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    runtimeOnly 'org.postgresql:postgresql'
+    // KUBE-08: тесты, которые запускает CI перед сборкой образа.
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// Один исполняемый jar с постоянным именем: Dockerfile копирует его по имени,
+// и номер версии в имени файла не мешает.
+bootJar {
+    archiveFileName = 'app.jar'
+}
