@@ -1,8 +1,8 @@
 app:
   replicaCount: 2
   image:
-    repository: lab/app33
-    tag: local-01
+    repository: ghcr.io/pavelkomiss121/kube33-final/app
+    tag: sha-697349f54feeac35728a5415d6098365b0c2002b
   config:
     appVersion: helm-v2
 
