@@ -24,7 +24,7 @@ class HelloController {
 
   @GetMapping(value = "/", produces = "text/plain;charset=UTF-8")
   String hello() {
-    return "We! Visitor #" + visitors.incrementAndGet() + " on " + host
+    return "HELLO! Visitor #" + visitors.incrementAndGet() + " on " + host
         + " (app " + version + ")\n";
   }
 
