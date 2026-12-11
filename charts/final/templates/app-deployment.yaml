@@ -3,7 +3,11 @@ kind: Deployment
 metadata:
   name: {{ .Release.Name }}
 spec:
+  {{- if not .Values.autoscaling.enabled }}
   replicas: {{ .Values.app.replicaCount }}
+  {{- end }}
+
+
   revisionHistoryLimit: 3
   strategy:
     type: RollingUpdate

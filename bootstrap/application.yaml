@@ -6,6 +6,15 @@ metadata:
 spec:
   project: default
 
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      name: app33
+      namespace: kube33
+      jsonPointers:
+        - /spec/replicas
+
+
   source:
     repoURL: https://github.com/pavelKomiss121/kube33-final.git
     targetRevision: main
@@ -26,3 +35,4 @@ spec:
       prune: false
     syncOptions:
       - CreateNamespace=true
+      - RespectIgnoreDifferences=true
