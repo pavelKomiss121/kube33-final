@@ -2,7 +2,7 @@ app:
   replicaCount: 2
   image:
     repository: ghcr.io/pavelkomiss121/kube33-final/app
-    tag: sha-4bc98895e2ae660c2eb57653afdd7d0f6e26c0f3
+    tag: sha-697349f54feeac35728a5415d6098365b0c2002b
   config:
     appVersion: helm-v2
 
